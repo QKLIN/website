@@ -3,19 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>项目</title>
+    <meta name="description" content="QKLI 的编程项目展示页。">
+    <meta name="theme-color" content="#f4e6d3">
+    <title>项目 | QKLI的网站</title>
+    <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/program.css">
 </head>
 <body>
-    <main>
-        <section class="program-intro">
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="music.html">音乐</a>
+                <a href="text.html">文字</a>
+                <a href="program.html" aria-current="page">项目</a>
+            </nav>
+        </header>
+
+        <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="sep">/</span>
+            <span class="current">项目</span>
+        </nav>
+
+        <section class="hero">
+            <p class="eyebrow">Program</p>
             <h1>项目</h1>
-            <p>这里将会展示我的一些编程项目。</p>
-            <p>敬请期待~</p>
+            <p class="lead">这里将会展示我的一些编程项目——做过的小工具、脚本，还有各种半途而废的实验。</p>
         </section>
-        <div class="back-home">
-            <a href="index.html">← 回到首页</a>
+
+        <div class="shell">
+            <section class="empty-state program-empty">
+                <p class="empty-badge">Coming Soon</p>
+                <h2>项目正在整理中</h2>
+                <p>之后会把它们一个个搬上来。<br>敬请期待~</p>
+                <div class="empty-actions">
+                    <a class="btn btn-primary" href="music.html">去听音乐</a>
+                    <a class="btn" href="text.html">去读文字</a>
+                </div>
+            </section>
         </div>
+
+        <footer class="page-foot">
+            <span>QKLI 的个人站</span>
+            <span class="foot-links">
+                <a href="index.html">← 回到首页</a>
+                <a href="music.html">音乐</a>
+                <a href="text.html">文字</a>
+            </span>
+        </footer>
     </main>
 </body>
 </html>

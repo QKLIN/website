@@ -133,9 +133,10 @@ a {
     text-decoration: none;
 }
 
-nmp-player {
+.music-embed iframe {
     display: block;
     margin: 24px 0 0;
+    border: 0;
 }
 
 @media (max-width: 600px) {

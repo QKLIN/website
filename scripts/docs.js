@@ -3,6 +3,15 @@ var SiteDocs = (function () {
 
     var STORAGE_KEY = 'qkli_documents';
     var JSON_PATH = (function () {
+        // 以 scripts/docs.js 自身的位置为基准，兼容根目录与子目录部署
+        var script = document.currentScript;
+        if (script && script.src) {
+            try {
+                return new URL('../data/documents.json', script.src).href;
+            } catch (e) {
+                /* 回退到下面的路径推导 */
+            }
+        }
         var path = window.location.pathname;
         var m = path.match(/^(\/[^/]+)\//);
         if (m && m[1]) {

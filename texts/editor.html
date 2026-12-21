@@ -3,54 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>编辑文档</title>
+    <meta name="theme-color" content="#f4e6d3">
+    <title>编辑文档 | QKLI的网站</title>
+    <link rel="stylesheet" href="../styles/base.css">
     <link rel="stylesheet" href="../styles/editor.css">
 </head>
 <body>
-    <main>
-        <h1 id="page-title">新建文档</h1>
-        <form id="editor-form">
-            <input type="hidden" id="doc-id" value="">
-            <div class="form-group">
-                <label for="doc-category">分区</label>
-                <select id="doc-category" required>
-                    <option value="">-- 请选择 --</option>
-                    <option value="sus_note">日志 / 迷思随记</option>
-                    <option value="sentence">日志 / 谩语</option>
-                    <option value="novel">创作 / 小说</option>
-                    <option value="poem">创作 / 诗歌</option>
-                    <option value="message">留言</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="doc-title">标题</label>
-                <input type="text" id="doc-title" placeholder="输入标题" required>
-            </div>
-            <div class="form-group">
-                <label for="doc-content">正文</label>
-                <textarea id="doc-content" placeholder="在此输入正文内容..." required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="doc-songid">网易云歌曲 ID（可选）</label>
-                <input type="text" id="doc-songid" placeholder="例如: 1498762933">
-                <small>填写后将在文末嵌入网易云播放器</small>
-            </div>
-            <div class="form-group">
-                <label for="doc-author">作者</label>
-                <input type="text" id="doc-author" placeholder="输入作者名">
-                <small id="author-hint">保存时需要验证身份</small>
-            </div>
-            <div class="btn-row">
-                <button type="submit" class="btn btn-primary" id="btn-save">保存</button>
-                <button type="button" class="btn btn-danger" id="btn-delete" style="display:none;">删除</button>
-                <button type="button" class="btn btn-secondary" id="btn-export" title="导出 documents.json 用于跨设备部署">导出 JSON</button>
-                <a href="../text.html" class="btn btn-secondary">返回</a>
-            </div>
-        </form>
-        <div class="msg" id="msg"></div>
-        <div class="back-link">
-            <a href="../index.html">← 回到首页</a>
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="../index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="../music.html">音乐</a>
+                <a href="../text.html" aria-current="page">文字</a>
+                <a href="../program.html">项目</a>
+            </nav>
+        </header>
+
+        <nav class="crumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a>
+            <span class="sep">/</span>
+            <a href="../text.html">文字</a>
+            <span class="sep">/</span>
+            <span class="current" id="crumb-edit">编辑</span>
+        </nav>
+
+        <section class="hero">
+            <p class="eyebrow">Editor</p>
+            <h1 id="page-title">新建文档</h1>
+            <p class="lead">写下的内容会保存在浏览器本地，也可以导出成 JSON 带走。</p>
+        </section>
+
+        <div class="shell">
+            <form id="editor-form" novalidate>
+                <input type="hidden" id="doc-id" value="">
+
+                <section class="form-card" aria-labelledby="basic-title">
+                    <h2 class="form-card-title" id="basic-title"><span class="sec-index">01</span>基本信息</h2>
+
+                    <div class="form-group">
+                        <label for="doc-category">分区</label>
+                        <select id="doc-category" required>
+                            <option value="">-- 请选择 --</option>
+                            <option value="sus_note">日志 / 迷思随记</option>
+                            <option value="sentence">日志 / 谩语</option>
+                            <option value="novel">创作 / 小说</option>
+                            <option value="poem">创作 / 诗歌</option>
+                            <option value="message">留言</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doc-title">标题</label>
+                        <input type="text" id="doc-title" placeholder="输入标题" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doc-author">作者</label>
+                        <input type="text" id="doc-author" placeholder="输入作者名">
+                        <small id="author-hint">保存时需要验证身份</small>
+                    </div>
+                </section>
+
+                <section class="form-card" aria-labelledby="content-title">
+                    <h2 class="form-card-title" id="content-title"><span class="sec-index">02</span>正文</h2>
+                    <div class="form-group">
+                        <label for="doc-content">正文内容</label>
+                        <textarea id="doc-content" placeholder="在此输入正文内容..." required></textarea>
+                        <small>换行即分段，空行会被忽略。</small>
+                    </div>
+                </section>
+
+                <section class="form-card" aria-labelledby="music-title">
+                    <h2 class="form-card-title" id="music-title"><span class="sec-index">03</span>配乐（可选）</h2>
+                    <div class="form-group">
+                        <label for="doc-songid">网易云歌曲 ID</label>
+                        <input type="text" id="doc-songid" placeholder="例如: 1498762933" inputmode="numeric">
+                        <small>填写后会在文章末尾嵌入网易云外链播放器（单曲，不自动播放）。</small>
+                    </div>
+                </section>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary" id="btn-save">保存</button>
+                    <button type="button" class="btn btn-danger" id="btn-delete" style="display:none;">删除</button>
+                    <button type="button" class="btn" id="btn-export" title="导出 documents.json 用于跨设备部署">导出 JSON</button>
+                    <a href="../text.html" class="btn">取消</a>
+                </div>
+
+                <div class="msg" id="msg" role="status" aria-live="polite"></div>
+            </form>
         </div>
+
+        <footer class="page-foot">
+            <span>QKLI 的个人站</span>
+            <span class="foot-links">
+                <a href="../text.html">← 返回文字</a>
+                <a href="../index.html">回到首页</a>
+            </span>
+        </footer>
     </main>
 
     <script src="../scripts/docs.js"></script>
@@ -65,6 +114,7 @@
             var authorInput = document.getElementById('doc-author');
             var authorHint = document.getElementById('author-hint');
             var pageTitle = document.getElementById('page-title');
+            var crumbEdit = document.getElementById('crumb-edit');
             var btnSave = document.getElementById('btn-save');
             var btnDelete = document.getElementById('btn-delete');
             var btnExport = document.getElementById('btn-export');
@@ -87,6 +137,7 @@
                 var doc = SiteDocs.getDoc(editId);
                 if (doc) {
                     pageTitle.textContent = '编辑文档';
+                    crumbEdit.textContent = '编辑文档';
                     idInput.value = doc.id;
                     categorySelect.value = doc.category;
                     titleInput.value = doc.title;
@@ -143,6 +194,10 @@
                     showMsg('请输入正文内容', 'error');
                     return;
                 }
+                if (songId && !/^\d+$/.test(songId)) {
+                    showMsg('网易云歌曲 ID 应为纯数字', 'error');
+                    return;
+                }
 
                 if (SiteDocs.isProtectedCategory(category)) {
                     if (!author) {
@@ -175,6 +230,7 @@
                         idInput.value = saved.id;
                         editId = saved.id;
                         pageTitle.textContent = '编辑文档';
+                        crumbEdit.textContent = '编辑文档';
                         btnSave.textContent = '更新';
                         btnDelete.style.display = '';
                         showMsg('文档已保存！', 'success');

@@ -1,150 +1,173 @@
-* {
-    box-sizing: border-box;
-}
+/* ============================================================
+   首页
+   ============================================================ */
 
-body {
-    min-height: 100vh;
-    margin: 0;
-    background-color: moccasin;
-    background-image: url("../img/flower.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-}
-
-main {
-    max-width: 720px;
-    margin: 64px auto;
-    padding: 40px 48px 32px;
-    background-color: rgba(255, 218, 185, 0.78);
-    border: 3px solid rgb(204, 102, 0);
-    border-radius: 12px;
-    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.25);
-}
-
-.introduce {
-    text-align: center;
-}
-
-.introduce h1 {
-    color: rgb(85, 26, 0);
-    font-family: 'Arial Black', sans-serif;
-    font-size: 32px;
-    margin: 0 0 16px;
-    padding: 0;
-}
-
-.introduce p {
-    color: rgb(102, 51, 0);
-    font-family: 'Verdana', sans-serif;
-    font-size: 17px;
-    line-height: 1.7;
-    margin: 0 0 8px;
-}
-
-.others {
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 2px dashed rgba(204, 102, 0, 0.4);
-    text-align: center;
-}
-
-.others ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    gap: 36px;
-    flex-wrap: wrap;
-}
-
-.others li {
-    display: inline-block;
-}
-
-.others li a {
-    display: inline-block;
-    color: rgb(102, 51, 0);
-    font-family: 'Verdana', sans-serif;
-    font-size: 24px;
-    text-decoration: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: transform 0.25s ease, color 0.2s ease;
-}
-
-.others li a:hover {
-    transform: scale(1.18);
-    color: rgb(153, 51, 0);
-}
-
-.others li a:active {
-    transform: scale(1);
-    transition: transform 0.08s ease;
-    color: rgb(204, 102, 0);
-}
-
-.others > p {
-    color: rgb(102, 51, 0);
-    font-family: 'Verdana', sans-serif;
-    font-size: 14px;
-    margin: 18px 0 0;
-}
-
-.moe {
+.entry-grid {
     display: flex;
     flex-direction: column;
+    gap: 12px;
+}
+
+.entry-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 24px;
     align-items: center;
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 2px dashed rgba(204, 102, 0, 0.4);
+    gap: 18px;
+    padding: 20px 22px;
+    overflow: hidden;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.moe img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-    user-select: none;
+.entry-card::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 0;
+    width: 3px;
+    background: var(--brand);
+    border-radius: 0 3px 3px 0;
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
 }
 
-.moe img:hover {
-    transform: scale(1.15);
+.entry-card:hover {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: var(--line-2);
+    box-shadow: 0 18px 40px -32px rgba(58, 29, 18, 0.7);
+    transform: translateY(-2px);
 }
 
-.moe img:active {
-    transform: scale(1);
-    transition: transform 0.1s ease;
+.entry-card:hover::before {
+    transform: scaleY(1);
 }
 
-.moe p {
-    margin: 8px 0 0;
+.entry-no {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: rgba(156, 61, 46, 0.42);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.25s;
+}
+
+.entry-card:hover .entry-no {
+    color: var(--brand);
+}
+
+.entry-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.entry-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--brand-deep);
+}
+
+.entry-desc {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.entry-arrow {
+    justify-self: end;
     font-size: 18px;
-    color: rgb(153, 51, 0);
-    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: var(--brand);
+    opacity: 0.45;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-@media (max-width: 600px) {
-    main {
-        margin: 24px 12px;
-        padding: 28px 20px 24px;
+.entry-card:hover .entry-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+/* ---- 喵喵互动 ---- */
+
+.moe-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 36px;
+    padding: 20px 24px;
+    background: rgba(255, 250, 242, 0.5);
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius-md);
+}
+
+.moe-card img {
+    flex: none;
+    width: 122px;
+    height: auto;
+    padding: 8px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    user-select: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.moe-card img:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.04) rotate(-1.5deg);
+}
+
+.moe-card img:active {
+    transform: scale(0.98);
+}
+
+.moe-text h2 {
+    margin: 0 0 2px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--brand-deep);
+}
+
+.moe-text p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+    .entry-card {
+        grid-template-columns: 34px 1fr 20px;
+        gap: 12px;
+        padding: 16px 16px;
     }
 
-    .introduce h1 {
-        font-size: 26px;
+    .entry-no {
+        font-size: 18px;
     }
 
-    .introduce p {
-        font-size: 15px;
+    .entry-title {
+        font-size: 18px;
     }
 
-    .others ul {
-        gap: 20px;
+    .entry-desc {
+        font-size: 13px;
     }
 
-    .others li a {
-        font-size: 20px;
+    .moe-card {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .moe-card img {
+        width: 96px;
     }
 }

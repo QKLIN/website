@@ -3,25 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>阅读</title>
+    <meta name="theme-color" content="#f4e6d3">
+    <title>阅读 | QKLI的网站</title>
+    <link rel="stylesheet" href="../styles/base.css">
     <link rel="stylesheet" href="../styles/view.css">
 </head>
 <body>
-    <main>
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="../index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="../music.html">音乐</a>
+                <a href="../text.html" aria-current="page">文字</a>
+                <a href="../program.html">项目</a>
+            </nav>
+        </header>
+
+        <nav class="crumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a>
+            <span class="sep">/</span>
+            <a href="../text.html">文字</a>
+            <span class="sep">/</span>
+            <a id="crumb-cat" href="../text.html">文档</a>
+            <span class="sep">/</span>
+            <span class="current" id="crumb-title">阅读</span>
+        </nav>
+
         <div id="doc-view"></div>
     </main>
 
     <script src="../scripts/docs.js"></script>
     <script>
         SiteDocs.ready(function () {
+            var CATEGORY_PAGES = {
+                sus_note: 'sus_note.html',
+                sentence: 'sentence.html',
+                novel: 'novel.html',
+                poem: 'poem.html',
+                message: 'message.html'
+            };
+
             function escapeHtml(str) {
                 var div = document.createElement('div');
-                div.appendChild(document.createTextNode(str));
+                div.appendChild(document.createTextNode(str == null ? '' : String(str)));
                 return div.innerHTML;
             }
 
             function escapeAttr(str) {
-                return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
             }
 
             function getParam(name) {
@@ -29,26 +62,57 @@
                 return m ? decodeURIComponent(m[1]) : null;
             }
 
+            function formatDate(iso) {
+                if (!iso) return '';
+                var d = new Date(iso);
+                if (isNaN(d.getTime())) return '';
+                return d.getFullYear() + '.' +
+                    ('0' + (d.getMonth() + 1)).slice(-2) + '.' +
+                    ('0' + d.getDate()).slice(-2);
+            }
+
+            function errorView(title, desc) {
+                return [
+                    '<div class="article-error shell">',
+                    '  <div class="empty-state">',
+                    '    <p class="empty-badge">Not Found</p>',
+                    '    <h2>' + title + '</h2>',
+                    '    <p>' + desc + '</p>',
+                    '    <div class="empty-actions">',
+                    '      <a class="btn btn-primary" href="../text.html">返回文字</a>',
+                    '      <a class="btn" href="../index.html">回到首页</a>',
+                    '    </div>',
+                    '  </div>',
+                    '</div>'
+                ].join('\n');
+            }
+
             var container = document.getElementById('doc-view');
             var docId = getParam('id');
 
             if (!docId) {
-                container.innerHTML = '<p class="error-msg">缺少文档 ID</p>';
+                container.innerHTML = errorView('缺少文章 ID', '链接里没有指定要阅读的文章，请从目录重新进入。');
                 return;
             }
 
             var doc = SiteDocs.getDoc(docId);
 
             if (!doc) {
-                container.innerHTML = '<p class="error-msg">文档不存在或已被删除</p>';
+                container.innerHTML = errorView('找不到这篇文章', '它可能已被删除，或者链接不太对。');
                 return;
             }
 
-            document.title = doc.title;
+            document.title = doc.title + ' | QKLI的网站';
 
             var catInfo = SiteDocs.getCategoryInfo(doc.category);
             var catName = catInfo ? catInfo.name : doc.category;
             var catGroup = catInfo ? catInfo.group : '';
+            var catPage = CATEGORY_PAGES[doc.category] || '../text.html';
+
+            var crumbCat = document.getElementById('crumb-cat');
+            crumbCat.textContent = catName;
+            crumbCat.href = catPage;
+            document.getElementById('crumb-title').textContent = doc.title;
 
             var neighbors = SiteDocs.getNeighbors(docId);
 
@@ -58,62 +122,87 @@
                 return '<p>' + escapeHtml(line.trim()) + '</p>';
             }).join('\n');
 
-            var hasSong = doc.songId && doc.songId.trim();
-
-            if (hasSong) {
-                var script = document.createElement('script');
-                script.src = 'https://cdn.jsdelivr.net/npm/netease-mini-player-v3@3.0.1/dist/nmpv3.min.js';
-                document.head.appendChild(script);
-            }
-
+            // 使用网易云官方外链播放器（单曲 iframe 嵌入）
+            var songId = doc.songId ? String(doc.songId).trim() : '';
             var songHtml = '';
-            if (hasSong) {
+            if (/^\d+$/.test(songId)) {
+                var playerSrc = 'https://music.163.com/outchain/player?type=2&id=' +
+                    encodeURIComponent(songId) + '&auto=0&height=66';
                 songHtml = [
-                    '<nmp-player',
-                    ' song-id="' + escapeAttr(doc.songId.trim()) + '"',
-                    ' embed-mode="page"',
-                    ' theme="light"',
-                    ' layout="dock"',
-                    ' position="bottom-right"',
-                    ' volume="0.5"',
-                    ' autoplay="false"',
-                    ' lyric="true"',
-                    ' default-minimized="true"',
-                    ' auto-pause-on-hidden="true"',
-                    ' remember="true"',
-                    ' draggable="true"',
-                    ' hotkeys="true"',
-                    ' idle-opacity="1"',
-                    ' api-base-url="https://api.hypcvgm.top/NeteaseMiniPlayer/nmp.php"',
-                    '></nmp-player>'
+                    '<figure class="music-embed">',
+                    '  <figcaption class="music-embed-label">配乐 <span>网易云音乐</span></figcaption>',
+                    '  <iframe',
+                    '    title="网易云音乐播放器"',
+                    '    src="' + escapeAttr(playerSrc) + '"',
+                    '    width="330"',
+                    '    height="86"',
+                    '    frameborder="no"',
+                    '    border="0"',
+                    '    marginwidth="0"',
+                    '    marginheight="0"',
+                    '    allow="autoplay"',
+                    '  ></iframe>',
+                    '</figure>'
                 ].join('\n');
             }
 
-            var prevHtml = neighbors.prev
-                ? '<a href="view.html?id=' + encodeURIComponent(neighbors.prev.id) + '">\u2b05\u4e0a\u4e00\u7bc7</a>'
-                : '<span class="nav-placeholder">\u2b05\u4e0a\u4e00\u7bc7</span>';
-
-            var nextHtml = neighbors.next
-                ? '<a href="view.html?id=' + encodeURIComponent(neighbors.next.id) + '">\u27a1\u4e0b\u4e00\u7bc7</a>'
-                : '<span class="nav-placeholder">\u27a1\u4e0b\u4e00\u7bc7</span>';
-
-            var authorHtml = '';
-            if (doc.author && doc.author.trim()) {
-                authorHtml = '<div class="author-line"><span>\u270d ' + escapeHtml(doc.author.trim()) + '</span></div>';
+            function navCard(target, dir) {
+                var label = dir === 'prev' ? '← 上一篇' : '下一篇 →';
+                if (!target) {
+                    return [
+                        '<span class="nav-card is-disabled ' + dir + '">',
+                        '  <span class="nav-label">' + label + '</span>',
+                        '  <span class="nav-title">' + (dir === 'prev' ? '已经是第一篇' : '已经是最后一篇') + '</span>',
+                        '</span>'
+                    ].join('\n');
+                }
+                return [
+                    '<a class="nav-card ' + dir + '" href="view.html?id=' + encodeURIComponent(target.id) + '">',
+                    '  <span class="nav-label">' + label + '</span>',
+                    '  <span class="nav-title">' + escapeHtml(target.title) + '</span>',
+                    '</a>'
+                ].join('\n');
             }
 
+            var metaHtml = '';
+            var dateText = formatDate(doc.createdAt);
+            if (doc.author && doc.author.trim()) {
+                metaHtml += '<span class="meta-item">作者 · ' + escapeHtml(doc.author.trim()) + '</span>';
+            }
+            if (dateText) {
+                metaHtml += '<span class="dot"></span><time class="meta-item" datetime="' +
+                    escapeAttr(doc.createdAt) + '">写于 ' + dateText + '</time>';
+            }
+            if (!metaHtml) {
+                metaHtml = '<span class="meta-item">' + escapeHtml(catGroup + ' / ' + catName) + '</span>';
+            }
+
+            var contentClass = doc.category === 'poem' ? 'content content--poem' : 'content';
+
             var html = [
-                '<h1>' + escapeHtml(doc.title) + '</h1>',
-                '<div class="category-tag"><span>' + escapeHtml(catGroup + ' / ' + catName) + '</span></div>',
-                authorHtml,
-                '<div class="content">' + paragraphs + '</div>',
+                '<article class="article">',
+                '  <header class="article-head">',
+                '    <p class="category-tag"><span>' + escapeHtml(catGroup + ' / ' + catName) + '</span></p>',
+                '    <h1>' + escapeHtml(doc.title) + '</h1>',
+                '    <p class="article-meta">' + metaHtml + '</p>',
+                '  </header>',
+                '  <div class="article-body">',
+                '    <div class="' + contentClass + '">' + paragraphs + '</div>',
                 songHtml,
-                '<div class="nav-row">' + prevHtml + nextHtml + '</div>',
-                '<div class="back-row">',
-                '  <a href="editor.html?id=' + encodeURIComponent(doc.id) + '">\u270f \u7f16\u8f91</a>',
-                '  <a href="../text.html">\u2190 \u8fd4\u56de\u6587\u5b57</a>',
-                '  <a href="../index.html">\u2190 \u56de\u5230\u9996\u9875</a>',
-                '</div>'
+                '  </div>',
+                '  <nav class="article-nav" aria-label="文章导航">',
+                navCard(neighbors.prev, 'prev'),
+                navCard(neighbors.next, 'next'),
+                '  </nav>',
+                '  <footer class="page-foot">',
+                '    <span>' + escapeHtml(catGroup + ' / ' + catName) + '</span>',
+                '    <span class="foot-links">',
+                '      <a href="editor.html?id=' + encodeURIComponent(doc.id) + '">编辑本文</a>',
+                '      <a href="../text.html">← 返回文字</a>',
+                '      <a href="../index.html">回到首页</a>',
+                '    </span>',
+                '  </footer>',
+                '</article>'
             ].join('\n');
 
             container.innerHTML = html;

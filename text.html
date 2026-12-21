@@ -3,60 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>文字</title>
+    <meta name="description" content="QKLI 的文字分区：日志、创作与留言。">
+    <meta name="theme-color" content="#f4e6d3">
+    <title>文字 | QKLI的网站</title>
+    <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/text.css">
 </head>
 <body>
-    <main>
-        <section class="text-intro">
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="music.html">音乐</a>
+                <a href="text.html" aria-current="page">文字</a>
+                <a href="program.html">项目</a>
+            </nav>
+        </header>
+
+        <nav class="crumbs" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span class="sep">/</span>
+            <span class="current">文字</span>
+        </nav>
+
+        <section class="hero">
+            <p class="eyebrow">Text</p>
             <h1>文字</h1>
-            <p>
-                这里是我随便写的一些文字。<br>
-                有兴趣的话看看也行哦~
+            <p class="lead">这里是我随便写的一些文字，有兴趣的话看看也行哦~</p>
+            <p class="hero-meta">
+                <span>日志</span>
+                <span class="dot"></span>
+                <span>创作</span>
+                <span class="dot"></span>
+                <span>留言</span>
             </p>
         </section>
-        <section class="text-list">
-            <div>
-                <h2>日志</h2>
-                <p>
-                    这里的主要内容是QQ空间的日志备份。<br>
-                    作为一些过去的记录，偶尔翻翻也不错。
-                </p>
-                <ul>
-                    <li><a href="texts/sus_note.html">迷思随记</a> <span class="add-link">(<a href="texts/editor.html?category=sus_note" title="新建迷思随记">新增</a>)</span></li>
-                    <li><a href="texts/sentence.html">谩语</a> <span class="add-link">(<a href="texts/editor.html?category=sentence" title="新建谩语">新增</a>)</span></li>
-                </ul>
+
+        <div class="shell">
+            <section class="block" aria-labelledby="groups-title">
+                <div class="section-head">
+                    <h2 id="groups-title"><span class="sec-index">01</span>内容分区</h2>
+                    <p class="section-note">按类别归档</p>
+                </div>
+
+                <div class="group-grid">
+                    <article class="group-card">
+                        <header class="group-head">
+                            <h2>日志</h2>
+                            <span class="group-tag">2 个分区</span>
+                        </header>
+                        <p class="group-desc">
+                            主要内容是 QQ 空间的日志备份。<br>
+                            作为一些过去的记录，偶尔翻翻也不错。
+                        </p>
+                        <ul class="entry-list">
+                            <li class="entry-row">
+                                <a class="entry-link" href="texts/sus_note.html">
+                                    <span class="entry-name">迷思随记</span>
+                                    <span class="entry-sub">从高中开始的碎碎念</span>
+                                </a>
+                                <a class="entry-add" href="texts/editor.html?category=sus_note" title="新建迷思随记">＋ 新增</a>
+                            </li>
+                            <li class="entry-row">
+                                <a class="entry-link" href="texts/sentence.html">
+                                    <span class="entry-name">谩语</span>
+                                    <span class="entry-sub">随便写下的一些只言片语</span>
+                                </a>
+                                <a class="entry-add" href="texts/editor.html?category=sentence" title="新建谩语">＋ 新增</a>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="group-card">
+                        <header class="group-head">
+                            <h2>创作</h2>
+                            <span class="group-tag">2 个分区</span>
+                        </header>
+                        <p class="group-desc">
+                            一些偶尔脑洞大开写的东西。<br>
+                            可能是小说，也可能是诗歌，总之就是创作类的内容。
+                        </p>
+                        <ul class="entry-list">
+                            <li class="entry-row">
+                                <a class="entry-link" href="texts/novel.html">
+                                    <span class="entry-name">小说</span>
+                                    <span class="entry-sub">偶尔脑洞大开写的小故事</span>
+                                </a>
+                                <a class="entry-add" href="texts/editor.html?category=novel" title="新建小说">＋ 新增</a>
+                            </li>
+                            <li class="entry-row">
+                                <a class="entry-link" href="texts/poem.html">
+                                    <span class="entry-name">诗歌</span>
+                                    <span class="entry-sub">心血来潮写下的分行文字</span>
+                                </a>
+                                <a class="entry-add" href="texts/editor.html?category=poem" title="新建诗歌">＋ 新增</a>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="group-card">
+                        <header class="group-head">
+                            <h2>留言</h2>
+                            <span class="group-tag">无需登录</span>
+                        </header>
+                        <p class="group-desc">
+                            欢迎留下你的足迹。<br>
+                            无需验证身份，想说就说~
+                        </p>
+                        <ul class="entry-list">
+                            <li class="entry-row">
+                                <a class="entry-link" href="texts/message.html">
+                                    <span class="entry-name">查看留言</span>
+                                    <span class="entry-sub">看看大家留下了什么</span>
+                                </a>
+                                <a class="entry-add" href="texts/editor.html?category=message" title="写留言">＋ 留言</a>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <div class="toolbar">
+                <span class="toolbar-label">数据维护</span>
+                <input type="file" id="import-file" accept=".json" class="visually-hidden">
+                <button type="button" id="btn-import" class="btn btn-small">导入 JSON</button>
+                <span class="import-msg" id="import-msg" role="status" aria-live="polite"></span>
             </div>
-            <div>
-                <h2>创作</h2>
-                <p>
-                    这里是一些我偶尔脑洞大开写的东西。<br>
-                    可能是小说，也可能是诗歌，总之就是创作类的内容。
-                </p>
-                <ul>
-                    <li><a href="texts/novel.html">小说</a> <span class="add-link">(<a href="texts/editor.html?category=novel" title="新建小说">新增</a>)</span></li>
-                    <li><a href="texts/poem.html">诗歌</a> <span class="add-link">(<a href="texts/editor.html?category=poem" title="新建诗歌">新增</a>)</span></li>
-                </ul>
-            </div>
-            <div>
-                <h2>留言</h2>
-                <p>
-                    欢迎留下你的足迹。<br>
-                    无需验证身份，想说就说~
-                </p>
-                <ul>
-                    <li><a href="texts/message.html">查看留言</a> <span class="add-link">(<a href="texts/editor.html?category=message" title="写留言">留言</a>)</span></li>
-                </ul>
-            </div>
-        </section>
-        <div class="toolbar">
-            <input type="file" id="import-file" accept=".json" style="display:none;">
-            <button type="button" id="btn-import" class="btn-import">导入 JSON</button>
-            <span class="import-msg" id="import-msg"></span>
         </div>
-        <div class="back-home">
-            <a href="index.html">← 回到首页</a>
-        </div>
+
+        <footer class="page-foot">
+            <span>QKLI 的个人站</span>
+            <span class="foot-links">
+                <a href="index.html">← 回到首页</a>
+                <a href="music.html">音乐</a>
+                <a href="program.html">项目</a>
+            </span>
+        </footer>
     </main>
 
     <script src="scripts/docs.js"></script>

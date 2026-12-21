@@ -3,51 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小说</title>
+    <meta name="description" content="QKLI 的小说：偶尔脑洞大开写的小故事。">
+    <meta name="theme-color" content="#f4e6d3">
+    <title>小说 | QKLI的网站</title>
+    <link rel="stylesheet" href="../styles/base.css">
     <link rel="stylesheet" href="../styles/directory.css">
 </head>
 <body>
-    <main>
-        <div class="intr">
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="../index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="../music.html">音乐</a>
+                <a href="../text.html" aria-current="page">文字</a>
+                <a href="../program.html">项目</a>
+            </nav>
+        </header>
+
+        <nav class="crumbs" aria-label="面包屑">
+            <a href="../index.html">首页</a>
+            <span class="sep">/</span>
+            <a href="../text.html">文字</a>
+            <span class="sep">/</span>
+            <span class="current">小说</span>
+        </nav>
+
+        <section class="hero">
+            <p class="eyebrow">Fiction</p>
             <h1>小说</h1>
-            <p>偶尔脑洞大开写的小故事。</p>
+            <p class="lead">偶尔脑洞大开写的小故事，有空的时候慢慢写。</p>
+        </section>
+
+        <div class="shell">
+            <section class="block" aria-labelledby="list-title">
+                <div class="section-head">
+                    <h2 id="list-title">目录</h2>
+                    <p class="section-note" id="doc-count" data-unit="篇">—</p>
+                </div>
+
+                <div class="directory-panel">
+                    <ul class="doc-list" id="doc-list" data-category="novel"
+                        data-empty="还没有小说，点击下面按钮开始第一篇吧。"></ul>
+                </div>
+
+                <div class="add-new-entry">
+                    <a class="btn btn-primary" href="editor.html?category=novel">＋ 新增小说</a>
+                </div>
+            </section>
         </div>
-        <div class="section-divider">
-            <div class="dynamic-section">
-                <h2>目录</h2>
-                <ul class="dynamic-docs" id="doc-list"></ul>
-            </div>
-            <div class="add-new-entry">
-                <a href="editor.html?category=novel">+ 新增小说</a>
-            </div>
-        </div>
-        <div class="back-home">
-            <a href="../text.html">← 返回文字</a>
-            <a href="../index.html">← 回到首页</a>
-        </div>
+
+        <footer class="page-foot">
+            <span>QKLI 的个人站</span>
+            <span class="foot-links">
+                <a href="../text.html">← 返回文字</a>
+                <a href="../index.html">回到首页</a>
+            </span>
+        </footer>
     </main>
 
     <script src="../scripts/docs.js"></script>
-    <script>
-        SiteDocs.ready(function () {
-            var listEl = document.getElementById('doc-list');
-            var docs = SiteDocs.getDocsByCategory('novel');
-            if (!docs.length) {
-                listEl.innerHTML = '<li style="color:rgb(153,102,51);font-family:Verdana,sans-serif;font-size:15px;text-align:center;padding:16px 0;">暂无内容</li>';
-                return;
-            }
-            docs.sort(function (a, b) {
-                return new Date(b.createdAt) - new Date(a.createdAt);
-            });
-            for (var i = 0; i < docs.length; i++) {
-                var li = document.createElement('li');
-                var a = document.createElement('a');
-                a.href = 'view.html?id=' + encodeURIComponent(docs[i].id);
-                a.textContent = docs[i].title;
-                li.appendChild(a);
-                listEl.appendChild(li);
-            }
-        });
-    </script>
+    <script src="../scripts/list.js"></script>
 </body>
 </html>

@@ -3,41 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QKLI 的个人站：音乐、文字与一些编程项目。">
+    <meta name="theme-color" content="#f4e6d3">
     <title>QKLI的网站</title>
+    <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
-    <main>
-        <section class="introduce">
-            <h1>欢迎来到QKLI的网站！</h1>
-            <p>这是QKLI的个人站，创建的目的是打算发布一些个人创作！</p>
-            <p>目前网站（可能会）包含以下几个部分：</p>
-        </section>
-        <section class="others">
-            <ul>
-                <li><a href="music.html">音乐</a></li>
-                <li><a href="text.html">文字</a></li>
-                <li><a href="program.html">项目</a></li>
-            </ul>
-            <p>
-                以及，如果有可能的话，以后有更多也说不准(
+    <main class="page">
+        <header class="site-bar">
+            <a class="brand" href="index.html">QKLI<small>PERSONAL SITE</small></a>
+            <nav class="site-nav" aria-label="站点导航">
+                <a href="music.html">音乐</a>
+                <a href="text.html">文字</a>
+                <a href="program.html">项目</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">Welcome</p>
+            <h1>欢迎来到QKLI的网站</h1>
+            <p class="lead">这是QKLI的个人站，创建的目的是打算发布一些个人创作。目前这里收着几首曲子、一些文字，以及正在慢慢长大的项目。</p>
+            <p class="hero-meta">
+                <span>个人创作</span>
+                <span class="dot"></span>
+                <span>持续更新中</span>
             </p>
         </section>
-        <section class="moe">
-            <img id = "meow" src="img/01.png" alt="一张颜文字图片">
-            <audio id = "clmeow" src = "meow.wav" preload="auto"></audio>
-            <p>喵~</p>
-        </section>
-        <script>
-            document.getElementById("meow").onclick = function(){
-                var meow = document.getElementById('clmeow');
-                if (meow.paused){
-                    meow.play();
-                }else{
-                    meow.pause();
+
+        <div class="shell">
+            <section class="block" aria-labelledby="entries-title">
+                <div class="section-head">
+                    <h2 id="entries-title"><span class="sec-index">01</span>站内分区</h2>
+                    <p class="section-note">挑一个感兴趣的地方逛逛</p>
+                </div>
+
+                <div class="entry-grid">
+                    <a class="entry-card" href="music.html">
+                        <span class="entry-no">01</span>
+                        <span class="entry-body">
+                            <span class="entry-title">音乐</span>
+                            <span class="entry-desc">以四季为印象的原创曲子，以及每首曲子背后的创作手记。</span>
+                        </span>
+                        <span class="entry-arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="entry-card" href="text.html">
+                        <span class="entry-no">02</span>
+                        <span class="entry-body">
+                            <span class="entry-title">文字</span>
+                            <span class="entry-desc">QQ 空间的日志备份、偶尔的小说与诗歌，还有来客留下的足迹。</span>
+                        </span>
+                        <span class="entry-arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="entry-card" href="program.html">
+                        <span class="entry-no">03</span>
+                        <span class="entry-body">
+                            <span class="entry-title">项目</span>
+                            <span class="entry-desc">一些编程项目，目前还在整理，敬请期待。</span>
+                        </span>
+                        <span class="entry-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <p class="note">以及，如果有可能的话，以后有更多也说不准(</p>
+            </section>
+
+            <section class="moe-card" aria-labelledby="moe-title">
+                <img id="meow" src="img/01.png" alt="一张颜文字图片，点击可以播放猫叫声" tabindex="0" role="button" aria-label="播放或暂停猫叫声">
+                <div class="moe-text">
+                    <h2 id="moe-title">喵~</h2>
+                    <p>点一下图片，会有声音哦。</p>
+                </div>
+                <audio id="clmeow" src="meow.wav" preload="auto"></audio>
+            </section>
+        </div>
+
+        <footer class="page-foot">
+            <span>QKLI 的个人站</span>
+            <span class="foot-links">
+                <a href="music.html">音乐</a>
+                <a href="text.html">文字</a>
+                <a href="program.html">项目</a>
+            </span>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            var meowImg = document.getElementById('meow');
+            var meowAudio = document.getElementById('clmeow');
+
+            function toggleMeow() {
+                if (meowAudio.paused) {
+                    meowAudio.play();
+                } else {
+                    meowAudio.pause();
+                    meowAudio.currentTime = 0;
                 }
             }
-        </script>
-    </main>
+
+            meowImg.addEventListener('click', toggleMeow);
+            meowImg.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleMeow();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
